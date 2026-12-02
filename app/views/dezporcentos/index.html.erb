@@ -1,0 +1,22 @@
+
+<h1>Relatório dos 10%</h1>
+
+<%= form_with url: dezporcentos_path, method: :get do |f| %>
+  <%= f.label :data, "Escolha a data" %>
+  <%= f.date_field :data, value: @data %>
+  <%= f.submit "Buscar" %>
+<% end %>
+
+<hr>
+
+<h2>Data: <%= @data %></h2>
+
+<h3>Total arrecadado: <%= number_to_currency(@total, unit: "R$") %></h3>
+
+<% @dezporcentos.each do |registro| %>
+  <p>
+    Valor: <%= number_to_currency(registro.valor, unit: "R$") %>
+    | Data: <%= registro.data.strftime("%d/%m/%Y") %>
+  </p>
+<% end %>
+<%= link_to "Voltar", root_path %>

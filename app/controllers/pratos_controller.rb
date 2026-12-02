@@ -1,5 +1,6 @@
 class PratosController < ApplicationController
 before_action :set_prato, only: %i[show destroy edit update]
+before_action :exigir_admin, only: %i[new create destroy edit update]
 
   def index
     @pratos = Prato.all

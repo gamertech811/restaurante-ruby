@@ -1,0 +1,22 @@
+<h1>Comanda #<%= @comanda.numero %></h1>
+
+<h2>Pedidos</h2>
+
+<div class="comandas">   <table>     <thead>       <tr>         <th>Prato</th>         <th>Mesa</th>         <th>Horário</th>       </tr>     </thead>
+
+
+<tbody>
+  <% @comanda.pedidos.each do |pedido| %>
+    <tr>
+      <td><%= pedido.prato.nome %></td>
+      <td><%= pedido.mesa %></td>
+      <td><%= pedido.hora&.strftime("%d/%m/%Y %H:%M") %></td>
+    </tr>
+  <% end %>
+</tbody>
+
+
+</table>
+</div>
+
+<p><%= link_to "Voltar", comandas_path %></p>

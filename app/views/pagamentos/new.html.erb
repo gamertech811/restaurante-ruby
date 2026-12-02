@@ -1,0 +1,65 @@
+
+<% content_for :title, "Novo Pagamento" %>
+
+<h1>Novo Pagamento</h1>
+
+<%= form_with model: @pagamento do |f| %>
+
+  <div>
+    <%= f.label :n_comanda, "Comanda" %>
+    <%= f.select :n_comanda,
+      options_for_select(
+        @comandas.map do |comanda|
+          total = comanda.pedidos.sum { |pedido| pedido.prato.preco.to_d }
+          ["Comanda ##{comanda.numero}", comanda.numero, { "data-valor": total }]
+        end
+      ),
+      { prompt: "Selecione uma comanda" },
+      { id: "comanda-select" } %>
+  </div>
+
+  <div>
+    <%= f.label :valor, "Valor total (R$)" %>
+    <%= f.number_field :valor, id: "valor-pagamento", step: "0.01", readonly: true %>
+  </div>
+
+  <div>
+    <%= f.label :tipo, "Forma de pagamento" %>
+    <%= f.select :tipo, ["Dinheiro", "Pix", "Débito", "Crédito"], prompt: "Selecione" %>
+  </div>
+
+  <div>
+    <%= f.label :dezporcento, "Adicionar 10%" %>
+    <%= f.check_box :dezporcento %>
+  </div>
+
+
+  <%= f.submit "Finalizar pagamento" %>
+
+<% end %>
+
+<script>
+  
+document.addEventListener("DOMContentLoaded", () => {
+  const comanda = document.getElementById("comanda-select");
+  const valor = document.getElementById("valor-pagamento");
+  const dezporcento = document.getElementById("pagamento_dezporcento");
+
+  function atualizarValor() {
+    const opcao = comanda.selectedOptions[0];
+    const total = parseFloat(opcao.dataset.valor) || 0;
+
+    const valorFinal = dezporcento.checked
+      ? total * 1.10
+      : total;
+
+    valor.value = valorFinal.toFixed(2);
+  }
+
+  comanda.addEventListener("change", atualizarValor);
+  dezporcento.addEventListener("change", atualizarValor);
+});
+
+</script>
+
+<%= link_to "Voltar", produtos_path %>

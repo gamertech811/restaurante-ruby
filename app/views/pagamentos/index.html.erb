@@ -1,0 +1,45 @@
+<% content_for :title, "Pagamentos" %>
+
+<h1>Pagamentos</h1>
+
+<div class="filtro-data">
+  <%= form_with url: pagamentos_path, method: :get do |f| %>
+    <%= f.label :data, "Pesquisar por data:" %>
+    <%= f.date_field :data, value: @data %>
+    <%= f.submit "Pesquisar" %>
+  <% end %>
+</div>
+
+<h2>Total arrecadado: <%= number_to_currency(@total, unit: "R$", separator: ",", delimiter: ".") %></h2>
+
+<div class="pagamentos">
+  <table>
+    <thead>
+      <tr>
+        <th>Comanda</th>
+        <th>Valor</th>
+        <th>Tipo</th>
+        <th>10%</th>
+        <th>Data</th>
+      </tr>
+    </thead>
+
+    <tbody>
+      <% @pagamentos.each do |pagamento| %>
+        <tr>
+          <td><%= pagamento.n_comanda %></td>
+          <td><%= number_to_currency(pagamento.valor, unit: "R$", separator: ",", delimiter: ".") %></td>
+          <td><%= pagamento.tipo %></td>
+          <td><%= pagamento.dezporcento ? "Sim" : "Não" %></td>
+          <td><%= pagamento.data&.strftime("%d/%m/%Y") %></td>
+        </tr>
+      <% end %>
+    </tbody>
+  </table>
+</div>
+
+<% if @pagamentos.empty? %>
+  <p>Nenhum pagamento encontrado nessa data.</p>
+<% end %>
+
+<p><%= link_to "Voltar", produtos_path %></p>

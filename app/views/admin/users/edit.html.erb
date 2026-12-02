@@ -1,0 +1,30 @@
+<h1>Editar usuário</h1>
+
+<p>Email: <%= @user.email %></p>
+
+<%= form_with model: [:admin, @user] do |f| %>
+
+  <div>
+    <%= f.label :role, "Perfil" %>
+    <%= f.select :role, User.roles.keys.map { |r| [r.humanize, r] } %>
+  </div>
+
+  <hr>
+
+  <h3>Alterar senha</h3>
+
+  <div>
+    <%= f.label :password, "Nova senha" %>
+    <%= f.password_field :password %>
+  </div>
+
+  <div>
+    <%= f.label :password_confirmation, "Confirmar nova senha" %>
+    <%= f.password_field :password_confirmation %>
+  </div>
+
+  <%= f.submit "Salvar alterações" %>
+
+<% end %>
+
+<%= link_to "Voltar", admin_users_path %>

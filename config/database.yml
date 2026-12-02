@@ -13,17 +13,16 @@ default: &default
   adapter: mysql2
   encoding: utf8mb4
   max_connections: <%= ENV.fetch("RAILS_MAX_THREADS") { 5 } %>
-  username: root
-  password: vertrigo
-  socket: /var/run/mysqld/mysqld.sock
+  username: fora
+  password: "123"
+  host: 127.0.0.1
+  ssl_mode: DISABLED
+  secure_auth: false
 
 development:
   <<: *default
   database: restaurante
 
-# # Warning: The database defined as "test" will be erased and
-# # re-generated from your development database when you run "rake".
-# # Do not set this db to the same as development or production.
 test:
   <<: *default
   database: restaurante
@@ -81,7 +80,7 @@ production:
    encoding: utf8 
    database: restaurante
    pool: 10 
-   username: root
-   password: vertrigo
+   username: fora
+   password: 123
    socket: /var/run/mysqld/mysqld.sock 
    reconnect: true

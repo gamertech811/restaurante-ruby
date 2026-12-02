@@ -1,9 +1,33 @@
-<%= link_to "novo pedido", new_pedido_path%>
+<h1>Pedidos</h1>
+
+<%= link_to "Novo pedido", new_pedido_path %>
+
 <div class="pedidos">
-<% @pedidos.each do |p| %>
-  <p>Mesa: <%=p.mesa %></p>
-  <p>Horario: <%=p.hora %></p>
-  <p>Fechado? <%= p.fechado == 1 ? "Sim" : "Não" %></p>
-  <p><%= link_to "Mostrar pedido", p%></p>
-<%end %>
+  <table>
+    <thead>
+      <tr>
+        <th>Mesa</th>
+        <th>Horário</th>
+        <th>Comanda</th>
+        <th>Fechado?</th>
+        <th>Ações</th>
+      </tr>
+    </thead>
+
+    <tbody>
+      <% @pedidos.each do |p| %>
+        <tr>
+          <td><%= p.mesa %></td>
+          <td><%= p.hora&.strftime("%d/%m/%Y %H:%M") %></td>
+          <td><%= p.comanda_id %></td>
+          <td><%= p.fechado? ? "Sim" : "Não" %></td>
+          <td>
+            <%= link_to "Mostrar pedido", p %>
+          </td>
+        </tr>
+      <% end %>
+    </tbody>
+  </table>
 </div>
+
+<p><%= link_to "Voltar", produtos_path %></p>

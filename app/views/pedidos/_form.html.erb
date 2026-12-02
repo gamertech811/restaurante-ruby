@@ -7,6 +7,11 @@
     </div>
 
     <div>
+      <%= form.label :comanda %>
+      <%= form.text_field :comanda %>
+    </div>
+
+    <div>
       <%= form.label :id_prato, "Prato" %>
       <%= form.collection_select :id_prato, Prato.all, :id, :nome, prompt: "Escolha um prato" %>
     </div>

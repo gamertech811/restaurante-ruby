@@ -1,6 +1,23 @@
+<nav>
+  <%= link_to "Cardápio", pratos_path %>
+
+  <% if user_signed_in? %>
 
 
-<% content_for :title, "Inicio" %>
+    <% if current_user.garcom? || current_user.admin? %>
+      <%= link_to "Pedidos", pedidos_path %>
+      <%= link_to "Comandas", comandas_path %>
+    <% end %>
 
-<%= link_to  "pratos", pratos_path %>
-<%= link_to  "pedidos", pedidos_path %>
+    <% if current_user.financeiro? || current_user.admin? %>
+      <%= link_to "Pagamentos", pagamentos_path %>
+      <%= link_to "novo pagamento", new_pagamento_path %>
+      <%= link_to "Relatório dos 10%", dezporcentos_path %>
+    <% end %>
+
+    <% if current_user.admin? %>
+  <%= link_to "Gerenciar usuários", admin_users_path %>
+  <% end %>
+
+    <%end %>
+</nav>

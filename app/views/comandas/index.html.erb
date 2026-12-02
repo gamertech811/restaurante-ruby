@@ -1,0 +1,29 @@
+<h1>Comandas</h1>
+
+<div class="comandas">
+  <table>
+    <thead>
+      <tr>
+        <th>Número</th>
+        <th>Mesa</th>
+        <th>Quantidade de pedidos</th>
+        <th>Ações</th>
+      </tr>
+    </thead>
+
+    <tbody>
+      <% @comandas.each do |comanda| %>
+        <tr>
+          <td><%= comanda.numero %></td>
+          <td><%= comanda.pedidos.first&.mesa || "Não definida" %></td>
+          <td><%= comanda.pedidos.size %></td>
+          <td>
+            <%= link_to "Ver comanda", comanda_path(comanda) %>
+          </td>
+        </tr>
+      <% end %>
+    </tbody>
+  </table>
+</div>
+
+<p><%= link_to "Voltar", produtos_path %></p>
